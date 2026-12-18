@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Eating less, eating well – a 4-minute student survey</title>
+<meta name="description" content="An anonymous 4-minute survey by Bath Spa University business students about eating habits and nutrition products.">
+<style>
+  :root {
+    --bg: #f7f6f2; --surface: #ffffff; --ink: #1b1b1a; --ink-2: #5c5b57; --ink-3: #8a8983;
+    --line: #e3e1da; --line-strong: #c9c6bc; --accent: #0e7490; --accent-soft: #e3f2f5; --accent-ink: #0b5c72;
+    --error: #b42318; --ok: #157f3c; --ok-soft: #e4f4ea;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141413; --surface: #1d1d1b; --ink: #f1f0ec; --ink-2: #b4b2ab; --ink-3: #85837c;
+      --line: #2e2d2a; --line-strong: #46443f; --accent: #38b2cc; --accent-soft: #10323a; --accent-ink: #7fd3e4;
+      --error: #f97066; --ok: #4ade80; --ok-soft: #12301d;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg); color: var(--ink); min-height: 100dvh;
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 24px 18px 64px; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; margin-bottom: 20px; }
+  header b { font-weight: 600; }
+  header span { color: var(--ink-2); font-size: 13px; white-space: nowrap; }
+  .bar { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; margin-bottom: 32px; }
+  .bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .3s; }
+  h1 { font-size: 30px; line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 16px; font-weight: 650; }
+  h2 { font-size: 24px; letter-spacing: -0.01em; margin: 0 0 8px; font-weight: 650; }
+  p.lead { color: var(--ink-2); font-size: 17px; margin: 0 0 20px; }
+  ul.facts { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 10px; font-size: 15px; }
+  ul.facts li { display: flex; gap: 10px; }
+  ul.facts li::before { content: "✓"; color: var(--accent-ink); font-weight: 700; }
+  .small { font-size: 14px; color: var(--ink-2); }
+  .concept { background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 16px; padding: 18px; font-size: 15px; margin: 12px 0 8px; }
+  fieldset { border: 0; padding: 0; margin: 36px 0 0; min-width: 0; }
+  legend { font-weight: 600; font-size: 17px; line-height: 1.35; padding: 0; margin-bottom: 4px; }
+  legend .n { color: var(--ink-3); }
+  legend .opt { font-weight: 400; color: var(--ink-3); }
+  .hint { font-size: 13px; color: var(--ink-2); margin: 0 0 10px; }
+  .opts { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }
+  @media (min-width: 560px) { .opts { grid-template-columns: 1fr 1fr; } h1 { font-size: 36px; } .wrap { padding-top: 48px; } }
+  .opt-btn {
+    display: flex; align-items: center; gap: 12px; width: 100%; min-width: 0; text-align: left;
+    padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface);
+    color: var(--ink); font: inherit; font-size: 15px; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .opt-btn:hover { border-color: var(--line-strong); }
+  .opt-btn:focus-visible, .scale button:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .opt-btn[aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft); }
+  .opt-btn:disabled { opacity: .45; cursor: not-allowed; }
+  .box { flex: none; width: 20px; height: 20px; border: 1.5px solid var(--line-strong); background: var(--bg); display: grid; place-items: center; }
+  .box.r { border-radius: 50%; } .box.c { border-radius: 6px; }
+  [aria-checked="true"] .box { background: var(--accent); border-color: var(--accent); }
+  [aria-checked="true"] .box.r::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #fff; }
+  [aria-checked="true"] .box.c::after { content: "✓"; color: #fff; font-size: 13px; font-weight: 800; line-height: 1; }
+  .scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 12px; }
+  .scale button { height: 52px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 18px; font-weight: 600; cursor: pointer; }
+  .scale button[aria-checked="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .ends { display: flex; justify-content: space-between; gap: 16px; font-size: 13px; color: var(--ink-2); margin-top: 8px; }
+  .ends span:last-child { text-align: right; }
+  input[type=text], textarea {
+    width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: var(--surface);
+    border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+  }
+  input[type=text]:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+  .other { grid-column: 1 / -1; }
+  textarea { min-height: 110px; resize: vertical; margin-top: 10px; }
+  .err { color: var(--error); font-size: 14px; margin: 8px 0 0; }
+  .nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 40px; }
+  .btn { font: inherit; font-weight: 600; font-size: 16px; border-radius: 12px; padding: 13px 22px; cursor: pointer; border: 0; }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn.primary:disabled { opacity: .6; cursor: progress; }
+  .btn.ghost { background: transparent; color: var(--ink-2); padding-left: 4px; }
+  .notice { background: var(--accent-soft); color: var(--accent-ink); border-radius: 12px; padding: 12px 14px; font-size: 14px; margin: 16px 0 0; }
+  .done-icon { width: 52px; height: 52px; border-radius: 50%; background: var(--ok-soft); color: var(--ok); display: grid; place-items: center; font-size: 26px; font-weight: 800; margin: 16px 0 20px; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--error); color: #fff; padding: 12px 16px; border-radius: 12px; font-size: 14px; max-width: calc(100% - 32px); }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+// ---- Paste the Google Apps Script web-app URL here (ends in /exec) ----
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbxQtmDpcTrluc8ZH6cAQYg7sbQADbnFiEuyfyqVSI_16d8DbHM_dhOB4nuR5oyYhxtHVg/exec";
+
+const CONCEPT = "Huel Steady is a monthly subscription for people eating less, for example while on or after weight-loss medication. It has three stages: On (small, high-protein meals), Off-ramp (a 12-week plan for the months after stopping medication) and Steady (long-term balanced eating). It includes an app with protein tracking and advice from registered dietitians.";
+
+const SECTIONS = [
+  { title: "About you", qs: [
+    { key: "age_band", title: "How old are you?", kind: "single", options: ["18–24", "25–34", "35–44", "45–54", "55+"] },
+    { key: "gender", title: "Gender", kind: "single", options: ["Woman", "Man", "Non-binary", "Prefer not to say"] },
+    { key: "glp1_link", title: "Have you, or has someone close to you, used weight-loss medication (e.g. Mounjaro, Wegovy, Ozempic)?", kind: "multi",
+      options: ["I use it now", "I used it in the past", "Someone close to me uses or used it", "No", "Prefer not to say"], exclusive: ["No", "Prefer not to say"] },
+  ]},
+  { title: "How you buy", qs: [
+    { key: "buy_frequency", title: "How often do you buy meal-replacement or protein products (shakes, bars, powders)?", kind: "single", options: ["Weekly or more", "Monthly", "A few times a year", "Never"] },
+    { key: "buy_where", title: "Where do you usually buy them?", kind: "multi", options: ["Supermarket", "Online subscription", "Amazon or other online shop", "Pharmacy (e.g. Boots)", "Gym", "I don't buy them"], exclusive: ["I don't buy them"] },
+    { key: "choice_factors", title: "What matters most when you choose a food or nutrition product?", kind: "multi", max: 3,
+      options: ["Price", "Taste", "Protein content", "Natural or less processed ingredients", "Convenience", "Trusted brand", "Sustainability", "Expert or dietitian approval"] },
+    { key: "monthly_spend", title: "How much do you spend on these products in a typical month?", kind: "single", options: ["£0", "Under £10", "£10–29", "£30–49", "£50 or more"] },
+  ]},
+  { title: "You and Huel", qs: [
+    { key: "huel_familiarity", title: "How well do you know the brand Huel?", kind: "single", options: ["Never heard of it", "Heard of it only", "Tried it", "Buy it sometimes", "Buy it regularly"] },
+    { key: "huel_words", title: "Which words fit Huel best for you?", kind: "multi", max: 3,
+      options: ["Healthy", "Convenient", "Gym or fitness", "Processed", "Expensive", "Good value", "Sustainable", "Tasty", "Boring", "I don't know Huel"], exclusive: ["I don't know Huel"] },
+    { key: "huel_trust", title: "How much do you trust Huel to give good nutrition advice?", kind: "scale", low: "Not at all", high: "Completely" },
+  ]},
+  { title: "A new idea: Huel Steady", intro: CONCEPT, qs: [
+    { key: "steady_appeal", title: "How appealing is Huel Steady to you or someone close to you?", kind: "scale", low: "Not at all", high: "Very appealing" },
+    { key: "useful_stage", title: "Which stage would be most useful?", kind: "single", options: ["On", "Off-ramp", "Steady", "None"] },
+    { key: "try_likelihood", title: "How likely would you be to try it?", kind: "scale", low: "Very unlikely", high: "Very likely" },
+    { key: "max_price", title: "What is the most you would pay per month (meals + app)?", kind: "single", options: ["Under £30", "£30–49", "£50–69", "£70–89", "£90 or more", "I wouldn't pay"] },
+    { key: "hear_channel", title: "Where would you most like to hear about it?", kind: "single",
+      options: ["Social media (TikTok, Instagram)", "Online doctor or pharmacy (e.g. Boots, Pharmacy2U)", "GP or dietitian", "Supermarket", "Friends and family", "Email"] },
+  ]},
+  { title: "Your view", qs: [
+    { key: "barriers", title: "What would stop you from trying it?", kind: "multi", other: true,
+      options: ["Price", "Taste", "Worried it's ultra-processed", "I don't need it", "Prefer real food", "Don't trust the brand", "Data privacy"] },
+    { key: "trust_open", title: "What would make you trust a nutrition plan for life after weight-loss medication?", kind: "text", optional: true },
+  ]},
+];
+
+const DONE_KEY = "huel-steady-survey-done";
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+};
+
+let step = 0;            // 0 welcome, 1..N sections, N+1 thanks
+let showErr = false;
+let sending = false;
+const A = {};            // answers
+const N = SECTIONS.length;
+const app = document.getElementById("app");
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function answered(q) {
+  if (q.optional) return true;
+  const v = A[q.key];
+  if (q.kind === "multi") return (Array.isArray(v) && v.length > 0) || (q.other && (A[q.key + "_other"] || "").trim() !== "");
+  return v !== undefined && v !== "";
+}
+
+function qHTML(q, n) {
+  const v = A[q.key];
+  let h = `<fieldset id="q-${q.key}"><legend><span class="n">${n}.</span> ${esc(q.title)}${q.optional ? ' <span class="opt">(optional)</span>' : ""}</legend>`;
+  if (q.kind === "multi") h += `<p class="hint">${q.max ? `Pick up to ${q.max}.` : "Pick all that apply."}</p>`;
+  if (q.kind === "single") {
+    h += `<div class="opts" role="radiogroup">` + q.options.map((o, i) =>
+      `<button type="button" class="opt-btn" role="radio" aria-checked="${v === o}" data-k="${q.key}" data-i="${i}"><span class="box r"></span><span>${esc(o)}</span></button>`).join("") + `</div>`;
+  } else if (q.kind === "multi") {
+    const picks = Array.isArray(v) ? v : [];
+    const full = q.max && picks.length >= q.max;
+    h += `<div class="opts">` + q.options.map((o, i) => {
+      const on = picks.includes(o);
+      return `<button type="button" class="opt-btn" role="checkbox" aria-checked="${on}" ${!on && full ? "disabled" : ""} data-k="${q.key}" data-i="${i}"><span class="box c"></span><span>${esc(o)}</span></button>`;
+    }).join("");
+    if (q.other) h += `<div class="other"><input type="text" maxlength="300" placeholder="Other (type here)" aria-label="Other" data-other="${q.key}" value="${esc(A[q.key + "_other"] || "")}"></div>`;
+    h += `</div>`;
+  } else if (q.kind === "scale") {
+    h += `<div class="scale" role="radiogroup">` + [1, 2, 3, 4, 5].map((p) =>
+      `<button type="button" role="radio" aria-checked="${v === p}" aria-label="${p}${p === 1 ? " – " + esc(q.low) : p === 5 ? " – " + esc(q.high) : ""}" data-k="${q.key}" data-p="${p}">${p}</button>`).join("") +
+      `</div><div class="ends"><span>1 = ${esc(q.low)}</span><span>5 = ${esc(q.high)}</span></div>`;
+  } else {
+    h += `<textarea maxlength="2000" placeholder="Your answer" data-text="${q.key}">${esc(v || "")}</textarea>`;
+  }
+  if (showErr && !answered(q)) h += `<p class="err">Please answer this question.</p>`;
+  return h + `</fieldset>`;
+}
+
+function render() {
+  let h = `<header><b>Bath Spa University · Student research</b>${step >= 1 && step <= N ? `<span>Part ${step} of ${N}</span>` : ""}</header>`;
+  if (step >= 1 && step <= N) h += `<div class="bar" aria-hidden="true"><i style="width:${((step - 1) / N) * 100}%"></i></div>`;
+
+  if (step === 0) {
+    h += `<main><h1>Eating less, eating well</h1>
+      <p class="lead">We are four Bath Spa University business students researching nutrition habits and a possible new Huel service for a marketing module.</p>
+      <ul class="facts">
+        <li>About 4 minutes, 17 questions.</li>
+        <li>Anonymous: no name, email or contact details are collected.</li>
+        <li>Health questions include “Prefer not to say”, and you can stop at any time. Answers are used only for our university report.</li>
+      </ul>
+      <p class="small">You must be 18 or over. By continuing, you agree to take part.</p>
+      ${store.get(DONE_KEY) === "1" ? `<p class="notice">You have already filled this in on this device. Thank you! Please don’t answer twice.</p>` : ""}
+      <div class="nav" style="justify-content:flex-start"><button class="btn primary" id="start">Start the survey →</button></div></main>`;
+  } else if (step <= N) {
+    const s = SECTIONS[step - 1];
+    let n = SECTIONS.slice(0, step - 1).reduce((t, x) => t + x.qs.length, 0);
+    h += `<main><h2>${esc(s.title)}</h2>${s.intro ? `<div class="concept">${esc(s.intro)}</div>` : ""}` +
+      s.qs.map((q) => qHTML(q, ++n)).join("") +
+      `<div class="nav"><button class="btn ghost" id="back">← Back</button>
+       <button class="btn primary" id="next" ${sending ? "disabled" : ""}>${sending ? "Sending…" : step === N ? "Submit" : "Next →"}</button></div></main>`;
+  } else {
+    h += `<main><div class="done-icon">✓</div><h1>Thank you!</h1>
+      <p class="lead">Your answers have been saved. If you or someone you know would be happy to do a 10-minute chat about this, please tell the person who sent you this survey.</p></main>`;
+  }
+  app.innerHTML = h;
+}
+
+function toast(msg) {
+  const t = document.createElement("div");
+  t.className = "toast"; t.textContent = msg; document.body.appendChild(t);
+  setTimeout(() => t.remove(), 5000);
+}
+
+function findQ(key) { for (const s of SECTIONS) for (const q of s.qs) if (q.key === key) return q; }
+
+app.addEventListener("click", async (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.id === "start") { step = 1; render(); scrollTo(0, 0); return; }
+  if (b.id === "back") { showErr = false; step--; render(); scrollTo(0, 0); return; }
+  if (b.id === "next") return next();
+  const key = b.dataset.k; if (!key) return;
+  const q = findQ(key);
+  if (q.kind === "scale") A[key] = Number(b.dataset.p);
+  else if (q.kind === "single") A[key] = q.options[b.dataset.i];
+  else {
+    const o = q.options[b.dataset.i];
+    const picks = Array.isArray(A[key]) ? A[key] : [];
+    if (picks.includes(o)) A[key] = picks.filter((p) => p !== o);
+    else if (q.exclusive && q.exclusive.includes(o)) A[key] = [o];
+    else A[key] = [...picks.filter((p) => !(q.exclusive || []).includes(p)), o];
+  }
+  const y = scrollY; render(); scrollTo(0, y);
+});
+
+app.addEventListener("input", (e) => {
+  const t = e.target;
+  if (t.dataset.other) A[t.dataset.other + "_other"] = t.value;
+  if (t.dataset.text) A[t.dataset.text] = t.value;
+});
+
+async function next() {
+  const s = SECTIONS[step - 1];
+  const miss = s.qs.find((q) => !answered(q));
+  if (miss) {
+    showErr = true; const y = scrollY; render(); scrollTo(0, y);
+    document.getElementById("q-" + miss.key).scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  showErr = false;
+  if (step < N) { step++; render(); scrollTo(0, 0); return; }
+
+  const row = { submitted_at: new Date().toISOString() };
+  for (const sec of SECTIONS) for (const q of sec.qs) {
+    const v = A[q.key];
+    row[q.key] = Array.isArray(v) ? v.join("; ") : (v ?? "");
+  }
+  row.barriers_other = (A.barriers_other || "").trim();
+
+  sending = true; render();
+  try {
+    // text/plain avoids a CORS preflight, which Apps Script cannot answer
+    await fetch(ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(row) });
+    store.set(DONE_KEY, "1");
+    step = N + 1; sending = false; render(); scrollTo(0, 0);
+  } catch {
+    sending = false; render();
+    toast("Could not send your answers. Please check your connection and try again.");
+  }
+}
+
+render();
+</script>
+</body>
+</html>
